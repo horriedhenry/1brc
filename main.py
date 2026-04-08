@@ -1,5 +1,3 @@
-# "Montreuil": [1, 2, 3],
-# "Someother place": [1, 2, 3],
 d = {}
 
 
@@ -10,6 +8,7 @@ def load_data():
             station, val = line.split(";")
             val = float(val)
             if station in d:
+                # "Montreuil": [1, 2, 3],
                 d[station].append(val)
             else:
                 d[station] = [val]
@@ -25,7 +24,6 @@ def find_mmm(li: list) -> tuple:
             min = val
         sum += val
 
-        # TODO : maybe Truncate instead of round
         mean = round((sum / len(li)), 1)
     return min, mean, max
 
@@ -40,11 +38,8 @@ def process_mmm(d: dict):
 
 
 load_data()
-# TODO : measure time it takes for 100k and 1billion rows with current implementation
 process_mmm(d)
-
-# test min, mean, max
-# station = "Montreuil"
-# example_station = d[station]
-# print(example_station)
-# print(find_mmm(example_station))
+# for 100000000 rows (100 mil)
+# real    1m38.198s
+# user    1m34.074s
+# sys     0m3.444s
